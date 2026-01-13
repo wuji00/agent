@@ -7,22 +7,22 @@ This repository contains LangGraph implementations of the demos found in `anthro
 1.  **Customer Support Agent**:
     *   Location: `customer_support_agent/`
     *   Description: A RAG-based support agent using FAISS and Claude.
-    *   Run: `python setup_kb.py` then `python agent.py`.
+    *   Run: `python -m claude_langgraph_demos.customer_support_agent.agent`.
 
 2.  **Financial Data Analyst**:
     *   Location: `financial_data_analyst/`
     *   Description: An agent that uses a tool to generate financial charts.
-    *   Run: `python agent.py`.
+    *   Run: `python -m claude_langgraph_demos.financial_data_analyst.agent`.
 
 3.  **Computer Use Demo**:
     *   Location: `computer_use_demo/`
     *   Description: A demonstration of the Computer Use beta (mocked execution).
-    *   Run: `python agent.py`.
+    *   Run: `python -m claude_langgraph_demos.computer_use_demo.agent`.
 
-4.  **Browser Use Demo**:
-    *   Location: `browser_use_demo/`
-    *   Description: A demonstration of browser automation (mocked execution).
-    *   Run: `python agent.py`.
+4.  **Autonomous Coding Agent**:
+    *   Location: `autonomous_coding/`
+    *   Description: A long-running agent that builds applications iteratively.
+    *   Run: `python -m claude_langgraph_demos.autonomous_coding.main --project-dir ./generations/my_project`.
 
 ## Requirements
 
