@@ -13,18 +13,18 @@ from pydantic import BaseModel, Field
 @tool
 def generate_graph_data(
     chartType: str,
-    config: Dict[str, Any],
     data: List[Dict[str, Any]],
-    chartConfig: Dict[str, Any]
+    chartConfig: Dict[str, Any],
+    general_config: Optional[Dict[str, Any]] = None
 ):
     """
     Generate structured JSON data for creating financial charts and graphs.
 
     Args:
         chartType: The type of chart to generate. Allowed values: "bar", "multiBar", "line", "pie", "area", "stackedArea".
-        config: Configuration for the chart (title, description, trend, footer, totalLabel, xAxisKey).
         data: The actual data points for the chart.
         chartConfig: Configuration for chart labels and stacking.
+        general_config: Configuration for the chart (title, description, trend, footer, totalLabel, xAxisKey).
     """
     # In a real app, this might store data or do some processing.
     # Here we just return it so the agent sees it "generated" successfully.
@@ -32,7 +32,7 @@ def generate_graph_data(
         "status": "success",
         "chart_data": {
             "chartType": chartType,
-            "config": config,
+            "config": general_config,
             "data": data,
             "chartConfig": chartConfig
         }
