@@ -1,26 +1,29 @@
-# Progress Notes
+# Notes
 
-## Autonomous Coding Agent Implementation
+## Progress
 
-Implemented the `autonomous_coding` demo using LangChain and LangGraph.
+- [x] Explored `anthropics/claude-quickstarts`.
+- [x] Implemented `autonomous_coding` using LangGraph.
+    - Ported prompts.
+    - Implemented tools with path validation security.
+    - Implemented `stateless loop` logic.
+    - Fixed `AgentState` to use `add_messages` for proper history management.
+- [x] Verified/Implemented `customer_support_agent`.
+    - Uses FAISS for RAG.
+    - Uses Structured Output for categorization.
+- [x] Verified/Implemented `financial_data_analyst`.
+    - Fixed a bug where `config` argument in tool conflicted with LangChain's `RunnableConfig`. Renamed to `general_config`.
+- [x] Verified/Implemented `computer_use_demo`.
+    - Uses Mock tools for headless environment.
+    - Configures `anthropic-beta: computer-use-2024-10-22`.
 
-### Key Components:
-- **Directory Structure**: Created `claude_langgraph_demos/autonomous_coding/`.
-- **Tools**: Implemented `BashTool` (with security validation ported from reference), `read_file`, `write_file`, `list_files` in `tools.py`.
-- **Security**: Ported `security.py` logic (allowlist, specific command validation) and integrated it into `BashTool`.
-- **Agent Logic**: Implemented `main.py` which:
-    - Checks for project existence (`feature_list.json`).
-    - Selects the appropriate prompt (`Initializer` vs `Coding`).
-    - Constructs a `StateGraph` with `ChatAnthropic` and tools.
-    - Runs the agent loop, simulating the session-based architecture of the reference demo.
-- **Prompts**: Copied original prompts (`initializer_prompt.md`, `coding_prompt.md`, `app_spec.txt`) to `prompts/`.
+## Learnings
 
-### Usage:
-Run the agent via module execution:
-```bash
-python -m claude_langgraph_demos.autonomous_coding.main --project-dir my_project
-```
+- **LangGraph State**: Always use `Annotated[list[BaseMessage], add_messages]` for message history in `StateGraph`. Without `add_messages`, the state is overwritten, breaking conversation history and tool usage.
+- **LangChain Tools**: Avoid using `config` as an argument name in `@tool` functions, as it is reserved for `RunnableConfig`.
+- **Computer Use**: The beta header `computer-use-2024-10-22` is required in `model_kwargs` for `ChatAnthropic`.
+- **Autonomous Coding**: The "stateless loop" concept (clearing context but persisting files) can be simulated in LangGraph by instantiating a new graph run or resetting state, but care must be taken with how the `SystemMessage` is injected.
 
-### Verification:
-- Verified that the agent logic correctly identifies a fresh start and attempts to run the initialization phase (confirmed via prompt logs and authentication error which validates the graph execution).
-- Verified imports and basic structure for other demos (`computer_use_demo`, `financial_data_analyst`, `customer_support_agent`).
+## Verification
+
+All 4 demos have corresponding tests in `test_agent.py` files and pass with `pytest`.

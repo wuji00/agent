@@ -1,23 +1,17 @@
 # Claude LangGraph Demos
 
-This repository contains LangGraph implementations of the demos found in `anthropics/claude-quickstarts`.
+This repository contains LangGraph implementations of Anthropic's Claude Quickstarts.
 
-## Demos
+## Demos Implemented
 
-1.  **Customer Support Agent**:
-    *   Location: `customer_support_agent/`
-    *   Description: A RAG-based support agent using FAISS and Claude.
-    *   Run: `python agent.py` (ensure `setup_kb.py` has been run first).
 
-2.  **Financial Data Analyst**:
-    *   Location: `financial_data_analyst/`
-    *   Description: An agent that uses a tool to generate financial charts.
-    *   Run: `python agent.py`.
+**Usage:**
+```bash
+python -m claude_langgraph_demos.autonomous_coding.main --project-dir workspace
+```
 
-3.  **Computer Use Demo**:
-    *   Location: `computer_use_demo/`
-    *   Description: A demonstration of the Computer Use beta (mocked execution).
-    *   Run: `python agent.py`.
+### 2. Customer Support Agent
+A customer support agent using RAG (Retrieval Augmented Generation) with FAISS to answer user queries based on a knowledge base (`dummy_kb.txt`). It features structured output for categorization and mood analysis.
 
 4.  **Autonomous Coding Agent**:
     *   Location: `autonomous_coding/`
@@ -29,22 +23,38 @@ This repository contains LangGraph implementations of the demos found in `anthro
     *   Description: A long-running autonomous coding agent that builds an app based on a spec.
     *   Run: `python -m claude_langgraph_demos.autonomous_coding.main`.
 
-## Requirements
+# Run the agent
+python -m claude_langgraph_demos.customer_support_agent.agent
+```
 
-*   Python 3.12+
-*   `uv` for dependency management (optional, or use pip).
-*   Anthropic API Key set in `.env` or environment variable `ANTHROPIC_API_KEY`.
+### 3. Financial Data Analyst
+An agent that generates structured JSON data for financial charts (Bar, Line, Pie, etc.) using a tool. This demonstrates how to use agents for data visualization tasks.
+
+**Usage:**
+```bash
+python -m claude_langgraph_demos.financial_data_analyst.agent
+```
+
+### 4. Computer Use Demo (Mock)
+A demonstration of Anthropic's "Computer Use" capability using mock tools. Since this runs in a headless environment, it logs actions (mouse clicks, typing, screenshots) instead of executing them on a real GUI.
+
+**Usage:**
+```bash
+python -m claude_langgraph_demos.computer_use_demo.agent
+```
 
 ## Setup
 
-1.  Install dependencies:
-    ```bash
-    uv sync
-    # OR
-    pip install -r requirements.txt
-    ```
+Dependencies are managed with `uv`.
 
-2.  Set API Key:
-    ```bash
-    export ANTHROPIC_API_KEY=sk-ant-...
-    ```
+```bash
+uv sync
+```
+
+## Testing
+
+Run the tests using `pytest`:
+
+```bash
+uv run python -m pytest
+```
