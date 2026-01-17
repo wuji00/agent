@@ -24,6 +24,11 @@ This repository contains LangGraph implementations of the demos found in `anthro
     *   Description: A demonstration of browser automation (mocked execution).
     *   Run: `python agent.py`.
 
+5.  **Autonomous Coding Agent**:
+    *   Location: `autonomous_coding/`
+    *   Description: A long-running autonomous coding agent that builds an app based on a spec.
+    *   Run: `python -m claude_langgraph_demos.autonomous_coding.main`.
+
 ## Requirements
 
 *   Python 3.12+
