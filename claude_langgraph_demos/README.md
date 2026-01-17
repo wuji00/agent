@@ -4,8 +4,6 @@ This repository contains LangGraph implementations of Anthropic's Claude Quickst
 
 ## Demos Implemented
 
-### 1. Autonomous Coding Agent
-A coding agent capable of listing files, reading/writing code, and running bash commands within a safe workspace. It demonstrates a persistent "stateless loop" architecture where the agent iterates on a task while the file system maintains state.
 
 **Usage:**
 ```bash
@@ -15,10 +13,15 @@ python -m claude_langgraph_demos.autonomous_coding.main --project-dir workspace
 ### 2. Customer Support Agent
 A customer support agent using RAG (Retrieval Augmented Generation) with FAISS to answer user queries based on a knowledge base (`dummy_kb.txt`). It features structured output for categorization and mood analysis.
 
-**Usage:**
-```bash
-# First, setup the KB
-python claude_langgraph_demos/customer_support_agent/setup_kb.py
+4.  **Autonomous Coding Agent**:
+    *   Location: `autonomous_coding/`
+    *   Description: A long-running agent that builds applications using tools and persistence.
+    *   Run: `python -m claude_langgraph_demos.autonomous_coding.main --project-dir my_project`.
+
+5.  **Autonomous Coding Agent**:
+    *   Location: `autonomous_coding/`
+    *   Description: A long-running autonomous coding agent that builds an app based on a spec.
+    *   Run: `python -m claude_langgraph_demos.autonomous_coding.main`.
 
 # Run the agent
 python -m claude_langgraph_demos.customer_support_agent.agent
